@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /termos.html
+Disallow: /privacidade.html
+
+Sitemap: https://cenaautora.com.br/sitemap.xml

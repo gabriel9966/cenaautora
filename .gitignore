@@ -1,0 +1,8 @@
+_hospedagem/
+*.tar.gz
+*.log
+.env
+*.pem
+id_*
+.DS_Store
+Thumbs.db
