@@ -1,5 +1,5 @@
 :root {
-  --ink: #240e1a;
+  --ink: #100d0d;
   --cherry: #74263e;
   --wine: #401326;
   --paper: #f4eadf;
@@ -31,7 +31,7 @@ em { font-weight: inherit; }
 .skip { position: absolute; left: 1rem; top: 1rem; z-index: 2; padding: .5rem 1rem; background: var(--paper); transform: translateY(-170%); }
 .skip:focus { transform: none; }
 
-.masthead { background: #1a0b13; color: var(--paper); border-bottom: 1px solid #e4a28a38; }
+.masthead { background: #47080f; color: var(--paper); border-bottom: 1px solid #e4a28a38; }
 .masthead-inner, .footer-inner, nav { display: flex; align-items: center; justify-content: space-between; }
 .masthead-inner { min-height: 80px; gap: 20px; }
 .signature { width: clamp(144px, 18vw, 200px); flex: 0 0 auto; }
@@ -112,7 +112,7 @@ form .check { display: flex; align-items: center; gap: 8px; min-height: 30px; }
 .optional { display: contents; font-weight: 400; }
 .hint { font-size: .84rem; color: #654a55; }
 
-footer { background: #1a0b13; color: var(--paper); border-top: 1px solid #e4a28a52; }
+footer { background: #47080f; color: var(--paper); border-top: 1px solid #e4a28a52; }
 .footer-inner { min-height: 83px; gap: 15px; }
 .footer-inner p { font-size: .83rem; }
 
@@ -165,13 +165,13 @@ footer { background: #1a0b13; color: var(--paper); border-top: 1px solid #e4a28a
 @media (max-width: 760px) { .split-grid { grid-template-columns: 1fr; } }
 
 /* ===== Redesenho: atmosfera, credibilidade, ritmo ===== */
-body { background: #14070e; color: var(--paper); }
+body { background: #100d0d; color: var(--paper); }
 .kicker { font-size: .74rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--copper); margin-bottom: 18px; }
 .lead { margin-top: 16px; max-width: 52ch; color: #efdbd6; }
 
 /* hero imersivo, centrado */
 .hero {
-  background: radial-gradient(ellipse at 50% 38%, #18070f00 0%, #18070f99 70%), linear-gradient(180deg, #14070ecc 0%, #14070e33 40%, #14070ef2 100%), url('assets/cetim-cereja.jpg') 72% 40% / cover no-repeat, var(--ink);
+  background: radial-gradient(ellipse at 50% 38%, #18070f00 0%, #18070f99 70%), linear-gradient(180deg, #100d0dcc 0%, #100d0d33 40%, #100d0df2 100%), url('assets/cetim-cereja.jpg') 72% 40% / cover no-repeat, var(--ink);
   border-bottom: 1px solid #e4a28a52;
 }
 .hero-layout { min-height: clamp(640px, 92svh, 940px); justify-items: center; text-align: center; padding-block: 96px 72px; }
@@ -185,7 +185,7 @@ body { background: #14070e; color: var(--paper); }
 .hero-note { letter-spacing: .14em; text-transform: uppercase; font-size: .7rem; }
 
 /* faixa de compromissos */
-.pillars { background: #1a0b13; border-bottom: 1px solid #e4a28a38; }
+.pillars { background: #47080f; border-bottom: 1px solid #e4a28a38; }
 .pillars-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
 .pillars-grid > div { display: grid; gap: 4px; padding: 26px 22px; border-left: 1px solid #e4a28a30; }
 .pillars-grid > div:first-child { border-left: 0; padding-left: 0; }
@@ -204,7 +204,7 @@ body { background: #14070e; color: var(--paper); }
 .num { display: block; margin-bottom: 18px; font: italic 1.1rem var(--display); color: var(--copper); }
 
 /* manifesto sobre o cetim */
-.statement { background: linear-gradient(90deg, #14070ee6 0%, #14070e80 60%, #14070e30 100%), url('assets/cetim-cereja.jpg') 80% 62% / cover no-repeat, var(--ink); border-block: 1px solid #e4a28a38; }
+.statement { background: linear-gradient(90deg, #100d0de6 0%, #100d0d80 60%, #100d0d30 100%), url('assets/cetim-cereja.jpg') 80% 62% / cover no-repeat, var(--ink); border-block: 1px solid #e4a28a38; }
 .statement .wrap { padding-block: clamp(90px, 14vw, 190px); }
 .statement p { font: 400 clamp(2.2rem, 5.6vw, 5rem)/1.05 var(--display); letter-spacing: -.04em; max-width: 14ch; }
 .statement em { color: var(--copper); }
@@ -212,7 +212,7 @@ body { background: #14070e; color: var(--paper); }
 .partnership h2 em, .team h2 em, .assurance h2 em, .reporting h2 em, .proof h2 em { color: var(--copper); font-style: italic; }
 
 /* equipe */
-.team { background: #1a0b13; }
+.team { background: #47080f; }
 .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 44px; }
 .team-grid article { display: grid; gap: 8px; align-content: start; }
 .portrait { aspect-ratio: 3/4; display: grid; place-items: center; text-align: center; padding: 16px; margin-bottom: 10px; border: 1px dashed #e4a28a80; background: radial-gradient(ellipse at 30% 10%, #5a1f36, #2a121f 80%); color: var(--copper); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
@@ -229,7 +229,7 @@ body { background: #14070e; color: var(--paper); }
 .checklist li::before { content: "✓"; position: absolute; left: 4px; top: 15px; color: var(--copper); }
 
 /* relatórios */
-.reporting { background: #14070e; border-block: 1px solid #e4a28a30; }
+.reporting { background: #100d0d; border-block: 1px solid #e4a28a30; }
 .report-cards { display: grid; gap: 1px; background: #c4827c60; border: 1px solid #c4827c60; }
 .report-cards > div { background: linear-gradient(155deg, #2e1320, #1d0b14); padding: 26px 28px; }
 .report-cards h3 { font-size: 1.4rem; color: var(--copper); }
@@ -326,7 +326,7 @@ body { background: #14070e; color: var(--paper); }
 html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 @media (max-width: 970px) {
   .menu-toggle { display: block; }
-  #menu-principal { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 19px 22px; background: #1a0b13; border-bottom: 1px solid #e4a28a38; }
+  #menu-principal { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 19px 22px; background: #47080f; border-bottom: 1px solid #e4a28a38; }
   #menu-principal.open { display: flex; }
   #menu-principal .nav-section { display: block; padding: 15px 0; border-bottom: 1px solid #e4a28a26; font-size: 1rem; }
   #menu-principal .nav-cta { margin-top: 16px; text-align: center; padding: .95rem; }
@@ -354,13 +354,13 @@ h2 { font-size: clamp(2.6rem, 5.4vw, 5.2rem); }
 /* menu fino e espaçado */
 nav { font-size: .74rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; gap: clamp(14px, 2.4vw, 34px); }
 .nav-cta { border-radius: 999px; padding: .7rem 1.25rem; }
-.masthead { backdrop-filter: blur(10px); background: #14070ed9; }
+.masthead { backdrop-filter: blur(10px); background: #100d0dd9; }
 .kicker { letter-spacing: .28em; }
 
 /* hero com luz que respira */
-.hero { position: relative; overflow: hidden; isolation: isolate; background: #14070e; border-bottom: 1px solid #e4a28a52; }
+.hero { position: relative; overflow: hidden; isolation: isolate; background: #100d0d; border-bottom: 1px solid #e4a28a52; }
 .hero::before { content: ""; position: absolute; inset: -5%; z-index: -2; background: url('assets/cetim-cereja.jpg') 72% 40% / cover no-repeat; animation: respira 26s ease-in-out infinite alternate; }
-.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at 50% 42%, #14070e00 0%, #14070e8c 72%), linear-gradient(180deg, #14070ecc 0%, #14070e26 38%, #14070e 100%); }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at 50% 42%, #100d0d00 0%, #100d0d8c 72%), linear-gradient(180deg, #100d0dcc 0%, #100d0d26 38%, #100d0d 100%); }
 @keyframes respira { from { transform: scale(1) translate3d(0, 0, 0); } to { transform: scale(1.07) translate3d(-1.5%, 1%, 0); } }
 .hero h1 { font-size: clamp(3rem, 9.4vw, 9.2rem); line-height: .9; letter-spacing: -.02em; }
 .hero h1 .h1-top { text-transform: uppercase; letter-spacing: .01em; }
@@ -390,13 +390,13 @@ nav { font-size: .74rem; font-weight: 600; letter-spacing: .18em; text-transform
 .pillars-grid strong { font-size: 1.25rem; }
 
 /* elenco */
-.cast { background: linear-gradient(180deg, #14070e, #1d0b14); padding-bottom: clamp(70px, 9vw, 130px); }
+.cast { background: linear-gradient(180deg, #100d0d, #1d0b14); padding-bottom: clamp(70px, 9vw, 130px); }
 .cast .lead { margin-bottom: 38px; }
 .cast-row { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px max(19px, calc((100vw - 1200px) / 2)) 22px; scrollbar-width: thin; scrollbar-color: #e4a28a66 transparent; }
 .cast-card { position: relative; flex: 0 0 min(270px, 72vw); aspect-ratio: 3/4.2; scroll-snap-align: start; border-radius: 20px; overflow: hidden; border: 1px dashed #e4a28a80; background: radial-gradient(ellipse at 30% 10%, #6a2540, #2a121f 78%); }
 .cast-card:hover { transform: translateY(-6px); border-color: var(--copper); box-shadow: 0 28px 60px #0009; }
 .cast-photo { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; text-align: center; font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--copper); }
-.cast-info { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 20px 20px; background: linear-gradient(180deg, transparent, #14070ef0 70%); }
+.cast-info { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 20px 20px; background: linear-gradient(180deg, transparent, #100d0df0 70%); }
 .cast-info h3 { font-size: 1.7rem; text-transform: uppercase; letter-spacing: .02em; }
 .cast-info p { margin-top: 4px; font-size: .8rem; color: var(--copper); }
 
@@ -448,7 +448,7 @@ nav { text-transform: none; letter-spacing: .01em; font: 400 1.02rem var(--displ
 .pillars-grid strong { font-style: italic; }
 
 /* hero: texto à esquerda, moldura com corte do monograma */
-.hero { background: radial-gradient(ellipse at 15% 25%, #3a1325, #14070e 62%); }
+.hero { background: radial-gradient(ellipse at 15% 25%, #3a1325, #100d0d 62%); }
 .hero::before, .hero::after { display: none; }
 .hero-layout { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); justify-items: stretch; text-align: left; gap: clamp(24px, 5vw, 80px); min-height: clamp(640px, 88svh, 900px); padding-block: 90px 70px; }
 .hero-copy { justify-items: start; max-width: none; gap: 26px; }
@@ -460,10 +460,10 @@ nav { text-transform: none; letter-spacing: .01em; font: 400 1.02rem var(--displ
 .hero-description { max-width: 46ch; }
 .hero-note { text-transform: none; letter-spacing: .02em; font-size: .88rem; }
 .hero-art { position: relative; width: 100%; aspect-ratio: 4/5; align-self: center; }
-.hero-frame { position: absolute; inset: 0; clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%); background: linear-gradient(180deg, #14070e55, #14070e99), url('assets/cetim-cereja.jpg') 78% 55% / cover no-repeat; animation: respira 26s ease-in-out infinite alternate; }
+.hero-frame { position: absolute; inset: 0; clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%); background: linear-gradient(180deg, #100d0d55, #100d0d99), url('assets/cetim-cereja.jpg') 78% 55% / cover no-repeat; animation: respira 26s ease-in-out infinite alternate; }
 .hero-cut { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .hero-cut line { stroke: var(--copper); stroke-width: 2; }
-.slate { position: absolute; right: 6%; bottom: 5%; display: grid; gap: 2px; padding: 10px 14px; border: 1px solid #e4a28a88; background: #14070eb3; font: italic .9rem var(--display); color: var(--paper); }
+.slate { position: absolute; right: 6%; bottom: 5%; display: grid; gap: 2px; padding: 10px 14px; border: 1px solid #e4a28a88; background: #100d0db3; font: italic .9rem var(--display); color: var(--paper); }
 .slate span:first-child { color: var(--copper); }
 .slate span:last-child { font: .7rem 'Segoe UI', Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #d9bdb5; }
 .hero-copy > * { animation-name: sobe; }
@@ -525,7 +525,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 40; pointer-even
 /* hero: revelação diagonal, persiana, abajur e silhueta */
 .hero-frame { animation: revela 1.8s cubic-bezier(.2, .7, .2, 1) both, respira 26s ease-in-out 1.8s infinite alternate; }
 @keyframes revela { from { clip-path: polygon(18% 0, 18% 0, 0 100%, 0 100%); filter: blur(14px); } to { clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%); filter: blur(0); } }
-.hero-frame::after { content: ""; position: absolute; inset: -20% -10%; background: repeating-linear-gradient(115deg, transparent 0 38px, #14070e66 38px 62px); mix-blend-mode: multiply; animation: persiana 18s ease-in-out infinite alternate; }
+.hero-frame::after { content: ""; position: absolute; inset: -20% -10%; background: repeating-linear-gradient(115deg, transparent 0 38px, #100d0d66 38px 62px); mix-blend-mode: multiply; animation: persiana 18s ease-in-out infinite alternate; }
 @keyframes persiana { from { transform: translateX(-4%); } to { transform: translateX(5%); } }
 .hero-art::before { content: ""; position: absolute; right: -8%; top: 12%; width: 70%; height: 60%; z-index: -1; background: radial-gradient(circle, #e4a28a40, transparent 65%); filter: blur(30px); animation: abajur 7s ease-in-out infinite alternate; }
 @keyframes abajur { from { opacity: .55; } to { opacity: 1; } }
@@ -564,7 +564,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 40; pointer-even
   .cursor-glow { display: none; }
 }
 .statement .statement-sub { font: italic 400 1.2rem/1.4 var(--display); letter-spacing: .01em; max-width: none; margin-top: 22px; }
-.hero-frame::after { background: repeating-linear-gradient(115deg, transparent 0 46px, #14070e40 46px 70px); }
+.hero-frame::after { background: repeating-linear-gradient(115deg, transparent 0 46px, #100d0d40 46px 70px); }
 
 /* ===== Revisão sênior: menos efeito, mais hierarquia ===== */
 /* corta efeitos que competiam entre si */
@@ -626,11 +626,11 @@ h3 { font-size: 1.45rem; }
 
 /* ===== Fotografia (imagens ilustrativas, ver CREDITOS.md) ===== */
 .hero-art { aspect-ratio: 1 / 1.02; }
-.hero-frame { background: linear-gradient(180deg, #14070e22 0%, #14070e00 45%, #14070e99 100%), url('assets/foto-hero.webp') 62% 30% / cover no-repeat; animation: revela 1.6s cubic-bezier(.2, .7, .2, 1) both; }
+.hero-frame { background: linear-gradient(180deg, #100d0d22 0%, #100d0d00 45%, #100d0d99 100%), url('assets/foto-hero.webp') 62% 30% / cover no-repeat; animation: revela 1.6s cubic-bezier(.2, .7, .2, 1) both; }
 .hero-art::before { opacity: .55; }
 .photo-note { position: absolute; left: 22%; bottom: 3.5%; font: .72rem 'Segoe UI', Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #efdbd6cc; text-shadow: 0 1px 6px #000a; }
-.cast-card { background: linear-gradient(180deg, #14070e00 40%, #14070ecc 100%), linear-gradient(0deg, #74263e33, #74263e33), var(--foto) center / cover no-repeat, #2a121f; border-style: solid; border-color: #e4a28a55; }
-.cast-photo { background: none; padding: 0; inset: auto; top: 12px; right: 12px; left: auto; bottom: auto; display: block; font-size: .64rem; letter-spacing: .1em; color: #efdbd6; background: #14070e99; padding: 4px 8px; }
+.cast-card { background: linear-gradient(180deg, #100d0d00 40%, #100d0dcc 100%), linear-gradient(0deg, #74263e33, #74263e33), var(--foto) center / cover no-repeat, #2a121f; border-style: solid; border-color: #e4a28a55; }
+.cast-photo { background: none; padding: 0; inset: auto; top: 12px; right: 12px; left: auto; bottom: auto; display: block; font-size: .64rem; letter-spacing: .1em; color: #efdbd6; background: #100d0d99; padding: 4px 8px; }
 @media (max-width: 760px) { .hero-art { aspect-ratio: 1 / 1; } .photo-note { left: 16%; } }
 .slate { top: auto; bottom: 5%; right: 5%; }
 
@@ -672,3 +672,268 @@ h3 { font-size: 1.45rem; }
 }
 @media (max-width: 560px) { .role-grid, .dash { grid-template-columns: 1fr; } }
 .tile svg { height: 84px; }
+
+/* Cena Autora V4: luz escarlate e tipografia da campanha */
+:root {
+  --campaign-red: #cb2e2d;
+  --campaign-red-deep: #a70d2a;
+  --campaign-coral: #ff7a7a;
+  --campaign-carmine: #ab0d28;
+  --campaign-satin-black: #12070a;
+  --campaign-scarlet: #f51e35;
+  --stage-red: #580b13;
+  --stage-amber: #ffbc79;
+  --campaign-white: #fff8f4;
+}
+
+.masthead {
+  background: linear-gradient(105deg, #2c0910, var(--campaign-satin-black) 72%);
+  border-bottom-color: #b62c3d;
+}
+
+.hero {
+  background: var(--campaign-satin-black);
+  background:
+    radial-gradient(ellipse at 63% 43%, var(--campaign-carmine), #580b13 33%, transparent 72%),
+    var(--campaign-satin-black);
+  border-bottom-color: #b9555390;
+}
+
+.hero-layout {
+  width: min(100% - 80px, 1400px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0;
+  min-height: min(780px, 91svh);
+  padding-block: 0;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  gap: clamp(17px, 2vw, 25px);
+  padding: 60px 12px 60px clamp(0px, 3vw, 46px);
+}
+
+.hero .eyebrow {
+  color: var(--stage-amber);
+  font: 750 .72rem/1.45 'Segoe UI', Arial, sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.hero-note { color: #ffe0d8; }
+
+.hero h1,
+.hero-description {
+  color: var(--campaign-white);
+}
+
+.hero h1 {
+  font: 700 clamp(2.65rem, 5.05vw, 6rem)/.99 Georgia, 'Times New Roman', serif;
+  letter-spacing: -.045em;
+}
+
+.hero h1 .h1-top { letter-spacing: inherit; }
+
+.hero h1 em {
+  color: var(--campaign-coral);
+  font-weight: 700;
+  text-shadow: 0 0 28px #f51e3530;
+}
+
+.hero-description { max-width: 38ch; font-size: clamp(1rem, 1.45vw, 1.22rem); }
+
+.hero-art {
+  align-self: stretch;
+  min-height: min(780px, 91svh);
+  width: calc(100% + max(40px, (100vw - 1400px) / 2));
+  aspect-ratio: auto;
+}
+
+.hero-art::before { display: none; }
+
+.hero-cut line {
+  stroke: var(--stage-amber);
+  stroke-width: 2px;
+  filter: drop-shadow(0 0 5px var(--campaign-scarlet));
+}
+
+.pillars { background: var(--campaign-satin-black); }
+
+.hero-frame {
+  background:
+    linear-gradient(180deg, transparent 79%, #12070a 100%),
+    url('assets/foto-campanha-escarlate.webp') 60% 31% / cover no-repeat;
+  animation: none;
+}
+
+.photo-note { left: 9%; bottom: 14px; color: var(--campaign-white); }
+
+.masthead .nav-cta,
+.hero .button-light,
+.cta-band .button-light,
+.apply-section .button-light,
+.sticky-cta {
+  background: var(--campaign-red);
+  color: var(--campaign-white);
+}
+
+.masthead .nav-cta:hover,
+.hero .button-light:hover,
+.cta-band .button-light:hover,
+.apply-section .button-light:hover,
+.sticky-cta:hover {
+  background: var(--campaign-red-deep);
+  color: var(--campaign-white);
+}
+
+.masthead .nav-cta:focus-visible,
+.hero .button-light:focus-visible,
+.cta-band .button-light:focus-visible,
+.apply-section .button-light:focus-visible,
+.sticky-cta:focus-visible {
+  outline-color: var(--campaign-white);
+}
+
+.cta-band {
+  background: linear-gradient(110deg, #670619, #a70d2a 66%, #681021);
+  border-block-color: #cf3544;
+}
+
+.apply-section {
+  background:
+    radial-gradient(ellipse at 86% 26%, #8c102a, transparent 61%),
+    linear-gradient(140deg, #360b17, #1e0913 74%);
+}
+
+.apply-section h2 em {
+  color: var(--campaign-coral);
+}
+
+@media (max-width: 760px) {
+  .hero {
+    background: radial-gradient(ellipse at 88% 38%, var(--stage-red), transparent 62%), var(--campaign-satin-black);
+  }
+
+  .hero-layout {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .hero-art {
+    grid-row: 1;
+    width: 100%;
+    min-height: 0;
+    height: clamp(247px, 42svh, 396px);
+  }
+
+  .hero-frame {
+    background-position: center, 56% 23%;
+    background-image:
+      linear-gradient(180deg, transparent 77%, #1e080ee8 100%),
+      url('assets/foto-campanha-escarlate.webp');
+    clip-path: none;
+  }
+
+  .hero-cut { display: none; }
+  .photo-note { left: auto; right: 14px; bottom: 10px; font-size: .58rem; }
+
+  .hero-copy {
+    padding: 24px 19px 38px;
+    gap: 16px;
+  }
+
+  .hero h1 { font-size: clamp(1.82rem, 9.2vw, 4.25rem); }
+  .hero-note { font-size: .78rem; }
+}
+
+@media (forced-colors: active) {
+  .masthead .nav-cta,
+  .hero .button-light,
+  .cta-band .button-light,
+  .apply-section .button-light,
+  .sticky-cta {
+    border: 1px solid ButtonText;
+  }
+}
+
+/* Bastidores, parceria e candidatura */
+.studio-invite {
+  color: var(--campaign-white);
+  background: var(--stage-red);
+}
+
+.studio-invite-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 96px);
+}
+
+.studio-invite-photo {
+  aspect-ratio: 5 / 3;
+  background:
+    linear-gradient(100deg, transparent 18%, #19071324 75%),
+    url('assets/cetim-cereja.jpg') 78% center / cover no-repeat;
+  border-top: 1px solid var(--stage-amber);
+}
+
+.studio-invite h2 { font-size: clamp(2.75rem, 5vw, 4.65rem); }
+.studio-invite h2 em { color: var(--stage-amber); }
+.studio-invite p { margin-top: 20px; max-width: 37ch; color: #f3ded6; }
+
+.studio-link {
+  display: inline-block;
+  margin-top: 24px;
+  color: var(--stage-amber);
+  font-weight: 650;
+  text-underline-offset: .28em;
+}
+
+.services {
+  background: linear-gradient(120deg, var(--campaign-satin-black), var(--stage-red) 100%);
+}
+
+.services::before { display: none; }
+.services .service-grid {
+  gap: clamp(22px, 4vw, 66px);
+  border: 0;
+  background: none;
+  margin-top: 38px;
+  overflow: visible;
+}
+
+.services .service-grid article {
+  padding: 19px 0 0;
+  border-top: 1px solid #ffbc7970;
+  background: none;
+  transition: none;
+}
+
+.services .service-grid article:hover { transform: none; box-shadow: none; }
+.services .service-grid h3 { font-size: clamp(1.55rem, 2.6vw, 2.3rem); }
+
+.partnership {
+  background: radial-gradient(ellipse at 100% 0%, #bd172a, transparent 66%), var(--stage-red);
+}
+
+.partnership .steps li { border-color: #ffbc7955; }
+.partnership .steps li::before { color: var(--stage-amber); }
+
+.apply-section {
+  background:
+    radial-gradient(ellipse at 50% 0%, #a4142b, transparent 64%),
+    var(--stage-red);
+}
+
+.apply-section h2 em { color: var(--stage-amber); }
+.wizard { background: #39080d; border-color: #ffbc7955; }
+.wizard .wiz-next { background: var(--campaign-red); color: var(--campaign-white); }
+.wizard .wiz-next:hover { background: var(--campaign-red-deep); }
+
+@media (max-width: 760px) {
+  .studio-invite-layout { grid-template-columns: minmax(0, 1fr); }
+  .studio-invite-photo { aspect-ratio: 16 / 8; }
+  .services .service-grid { gap: 22px; }
+}
