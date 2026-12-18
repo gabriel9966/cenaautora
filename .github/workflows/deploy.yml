@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: deploy
   cancel-in-progress: false
@@ -12,20 +15,54 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Preparar arquivos públicos
+        run: |
+          mkdir -p "$RUNNER_TEMP/site"
+          cp -r assets "$RUNNER_TEMP/site/"
+          cp index.html privacidade.html termos.html visual.css menu.js candidatura.js robots.txt sitemap.xml "$RUNNER_TEMP/site/"
+          version="${GITHUB_SHA:0:12}"
+          sed -i \
+            -e "s|href=\"visual.css\"|href=\"visual.css?v=$version\"|g" \
+            -e "s|src=\"menu.js\"|src=\"menu.js?v=$version\"|g" \
+            -e "s|src=\"candidatura.js\"|src=\"candidatura.js?v=$version\"|g" \
+            "$RUNNER_TEMP/site/"*.html
+          node --check "$RUNNER_TEMP/site/menu.js"
+          node --check "$RUNNER_TEMP/site/candidatura.js"
 
       - name: Configurar SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
         run: |
+          test -n "$SSH_PRIVATE_KEY"
+          test -n "$SSH_KNOWN_HOSTS"
           install -m 700 -d ~/.ssh
-          printf '%s\n' "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_deploy
-          chmod 600 ~/.ssh/id_deploy
-          ssh-keyscan -H "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts
+          umask 077
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_deploy
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
 
       - name: Publicar arquivos do site
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
         run: |
-          rsync -rltvz --delete \
-            --exclude '.git' --exclude '.github' --exclude '.gitignore' \
-            --exclude '_hospedagem' --exclude 'CREDITOS.md' \
-            -e "ssh -i ~/.ssh/id_deploy" \
-            ./ "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/var/www/cena-autora/"
+          test -n "$SSH_HOST"
+          test -n "$SSH_USER"
+          rsync -rltvz --delay-updates --delete-delay --chmod=D755,F644 \
+            -e "ssh -i ~/.ssh/id_deploy -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15" \
+            "$RUNNER_TEMP/site/" "$SSH_USER@$SSH_HOST:./"
+
+      - name: Validar publicação
+        run: |
+          curl --fail --silent --show-error --location --retry 3 --max-time 30 \
+            http://cenaautora.com.br/ -o "$RUNNER_TEMP/index-publicado.html"
+          cmp "$RUNNER_TEMP/site/index.html" "$RUNNER_TEMP/index-publicado.html"
+          curl --fail --silent --show-error --location --retry 3 --max-time 30 \
+            "http://cenaautora.com.br/visual.css?v=${GITHUB_SHA:0:12}" -o "$RUNNER_TEMP/visual-publicado.css"
+          cmp "$RUNNER_TEMP/site/visual.css" "$RUNNER_TEMP/visual-publicado.css"
