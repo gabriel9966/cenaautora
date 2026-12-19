@@ -25,7 +25,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/site"
           cp -r assets "$RUNNER_TEMP/site/"
-          cp index.html privacidade.html termos.html visual.css menu.js candidatura.js robots.txt sitemap.xml "$RUNNER_TEMP/site/"
+          cp index.html guia-parceria.html privacidade.html termos.html visual.css menu.js candidatura.js robots.txt sitemap.xml "$RUNNER_TEMP/site/"
           version="${GITHUB_SHA:0:12}"
           sed -i \
             -e "s|href=\"visual.css\"|href=\"visual.css?v=$version\"|g" \
@@ -66,3 +66,6 @@ jobs:
           curl --fail --silent --show-error --location --retry 3 --max-time 30 \
             "http://cenaautora.com.br/visual.css?v=${GITHUB_SHA:0:12}" -o "$RUNNER_TEMP/visual-publicado.css"
           cmp "$RUNNER_TEMP/site/visual.css" "$RUNNER_TEMP/visual-publicado.css"
+          curl --fail --silent --show-error --location --retry 3 --max-time 30 \
+            https://cenaautora.com.br/guia-parceria.html -o "$RUNNER_TEMP/guia-publicado.html"
+          cmp "$RUNNER_TEMP/site/guia-parceria.html" "$RUNNER_TEMP/guia-publicado.html"

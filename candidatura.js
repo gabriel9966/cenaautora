@@ -16,6 +16,9 @@ const backButton = document.querySelector('#voltar');
 const nextButton = document.querySelector('#avancar');
 const alternative = document.querySelector('#alternativa');
 const messageField = document.querySelector('#mensagem');
+const emailLink = document.querySelector('#enviar-email');
+const copyButton = document.querySelector('#copiar-mensagem');
+const alternativeStatus = document.querySelector('#status-alternativa');
 const errorBox = document.querySelector('#erro');
 const success = document.querySelector('#sucesso');
 const whatsappLink = document.querySelector('#whatsapp-link');
@@ -39,8 +42,9 @@ function render(focus) {
   progress.setAttribute('aria-valuenow', String(percent));
   counter.textContent = `Cena ${pad(current + 1)} de ${pad(steps.length)}`;
   backButton.hidden = current === 0;
-  nextButton.textContent = current === lastIndex ? 'Enviar candidatura' : 'Próxima cena';
+  nextButton.textContent = current === lastIndex ? (endpointReady ? 'Enviar candidatura' : 'Preparar candidatura') : 'Próxima cena';
   errorBox.hidden = true;
+  alternative.hidden = true;
   if (focus) {
     const field = steps[current].querySelector('input:not([type="hidden"]), textarea');
     if (field) field.focus();
@@ -75,6 +79,7 @@ function buildMessage(d) {
   ];
   if (d.instagram) lines.push(`Instagram: ${d.instagram}`);
   lines.push('Confirmo que tenho 18 anos ou mais.');
+  lines.push('Concordo com o uso dos meus dados para o contato sobre esta candidatura.');
   if (d.objetivo) lines.push('', 'O que procuro na parceria:', d.objetivo);
   return lines.join('\r\n');
 }
@@ -88,6 +93,14 @@ function showSuccess(d) {
     whatsappLink.hidden = false;
   }
   success.focus();
+}
+
+function prepareEmail(message) {
+  messageField.value = message;
+  emailLink.href = `mailto:${recipient}?subject=${encodeURIComponent('Candidatura — Cena Autora')}&body=${encodeURIComponent(message)}`;
+  alternativeStatus.textContent = 'Sua mensagem está preparada. Abra o e-mail abaixo para enviá-la à Cena Autora.';
+  alternative.hidden = false;
+  emailLink.focus();
 }
 
 async function send() {
@@ -106,9 +119,7 @@ async function send() {
 
   // Sem endpoint configurado: usa o e-mail como alternativa.
   if (!endpointReady) {
-    messageField.value = message;
-    alternative.hidden = false;
-    location.href = `mailto:${recipient}?subject=${encodeURIComponent('Candidatura — Cena Autora')}&body=${encodeURIComponent(message)}`;
+    prepareEmail(message);
     return;
   }
 
@@ -131,8 +142,7 @@ async function send() {
     if (!response.ok) throw new Error('falha');
     showSuccess(d);
   } catch (e) {
-    messageField.value = message;
-    alternative.hidden = false;
+    prepareEmail(message);
     showError('Não conseguimos enviar agora. Tente de novo ou envie a mensagem abaixo por e-mail.');
     nextButton.disabled = false;
   }
@@ -145,6 +155,17 @@ form.addEventListener('input', () => {
   errorBox.hidden = true;
   alternative.hidden = true;
   messageField.value = '';
+});
+
+copyButton.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(messageField.value);
+    alternativeStatus.textContent = 'Mensagem copiada. Envie para cenaautora@gmail.com.';
+  } catch (error) {
+    messageField.focus();
+    messageField.select();
+    alternativeStatus.textContent = 'Selecione e copie a mensagem para enviar por e-mail.';
+  }
 });
 
 form.addEventListener('submit', (event) => {

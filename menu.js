@@ -36,24 +36,6 @@ if (!calm && 'IntersectionObserver' in window) {
   });
 }
 
-// Brilho cobre que acompanha o cursor (só com mouse, e sem "reduzir movimento")
-if (!calm && window.matchMedia('(pointer: fine)').matches) {
-  const glow = document.createElement('div');
-  glow.className = 'cursor-glow';
-  glow.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(glow);
-  let raf = 0;
-  window.addEventListener('pointermove', (event) => {
-    if (raf) return;
-    raf = requestAnimationFrame(() => {
-      glow.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
-      glow.classList.add('on');
-      raf = 0;
-    });
-  }, { passive: true });
-  document.addEventListener('pointerleave', () => glow.classList.remove('on'));
-}
-
 // CTA fixo no celular: aparece depois do hero e some na candidatura
 const sticky = document.querySelector('#sticky-cta');
 const heroEl = document.querySelector('.hero');

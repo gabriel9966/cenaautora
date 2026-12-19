@@ -1,6 +1,8 @@
 # Créditos das imagens
 
-A abertura atual usa `assets/foto-campanha-escarlate.webp`, imagem criada com geração de imagens da OpenAI para a Cena Autora. A pessoa retratada é fictícia e a imagem tem indicação de uso ilustrativo no site.
+A campanha escarlate anterior usa `assets/foto-campanha-escarlate.webp`, imagem criada com geração de imagens da OpenAI para a Cena Autora. A pessoa retratada é fictícia.
+
+A campanha editorial atual usa `assets/foto-editorial-verniz.webp`, `assets/detalhe-salto-escarlate.webp` e `assets/detalhe-batom-espelho.webp`, imagens geradas com IA para a Cena Autora. A pessoa retratada e a produção visual são ilustrativas, com indicação de uso no site. As imagens não apresentam clientes ou instalações reais.
 
 As fotografias de banco listadas abaixo vêm do Unsplash e estão sob a [Licença Unsplash](https://unsplash.com/license) (uso comercial permitido, sem necessidade de atribuição, embora ela seja dada aqui por cortesia). Foram recortadas e otimizadas para WebP. A foto do elenco 5 ainda ganha um recorte que corta o rosto.
 
